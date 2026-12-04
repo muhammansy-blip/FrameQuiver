@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/screenshot-main.png" alt="FrameQuiver" width="140">
+<img src="docs/screenshot-main.png" alt="FrameQuiver" width="520">
 
 # FrameQuiver
 

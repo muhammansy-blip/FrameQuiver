@@ -1,45 +1,84 @@
+<div align="center">
+
+<img src="docs/screenshot-main.png" alt="FrameQuiver" width="140">
+
 # FrameQuiver
+
+**A lightweight game recorder for Windows, with Instant Replay and hardware encoding.**
+
+[![Release](https://img.shields.io/github/v/release/muhammansy-blip/FrameQuiver?label=release&color=orange)](https://github.com/muhammansy-blip/FrameQuiver/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/muhammansy-blip/FrameQuiver/total?label=downloads&color=blue)](https://github.com/muhammansy-blip/FrameQuiver/releases)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-informational)](#requirements)
+[![License](https://img.shields.io/badge/license-proprietary-red)](LICENSE.md)
+
+[Downloads](#download) • [Highlights](#highlights) • [Showcase](#showcase) • [Quick Start](#quick-start) • [Requirements](#requirements) • [FAQ](#faq)
 
 **English** | [العربية](#العربية)
 
+</div>
+
+---
+
 ## English
 
-**A lightweight game recorder for Windows.** Record your gameplay, and never miss a great moment: Instant Replay keeps the last few minutes in the background, and one shortcut saves them as a video. It is built to stay out of the game's way, with hardware encoding on your graphics card.
+## Download
 
-### Download
+Get the latest `FrameQuiver-x.y.z-x64.zip` from the **[Releases page](../../releases/latest)**, unzip it anywhere, and run `FrameQuiver.exe`. No installer, no admin rights.
 
-Get the latest `FrameQuiver-x.y.z-x64.zip` from the **[Releases page](../../releases/latest)**, unzip it anywhere, and run `FrameQuiver.exe`. No installer needed.
+- Windows may show a SmartScreen warning the first time since the build isn't code-signed: **More info → Run anyway**.
+- Check your download against the SHA-256 printed on the release page:
+  `(Get-FileHash .\FrameQuiver-x.y.z-x64.zip).Hash`
 
-### What it does
+## Highlights
 
-- **Continuous recording**: start and stop with a shortcut, saved as MP4.
-- **Instant Replay**: keep the last 1–120 minutes (default 2) and save them whenever you want.
-- **Capture an app window or a full screen** (Windows Graphics Capture or DXGI), with an option to hide the yellow capture border.
-- **Audio**: game-only audio, whole-device audio, or off. AAC at 96 or 128 kbps.
-- **Video**: 720p or 1080p at 30 or 60 FPS. Quality presets (Compact, Balanced, High detail, Very high detail) or a manual bitrate.
-- **Hardware encoding**: tries AV1, then H.265, then H.264 on your graphics card, and falls back to software H.264 if needed.
-- **Low impact on gameplay**: a "Prioritize gameplay" mode reduces the recorder's load.
-- **Custom global shortcuts** and a tray icon, so it keeps working while hidden.
-- **Updates itself**: offers new versions when you start it.
+- 🪶 **Light**: idles around 25 MB of RAM; records without a background render pipeline running all the time.
+- 🎬 **Instant Replay**: keeps the last 1–120 minutes in a rolling buffer, saved with one shortcut.
+- 🎮 **Low impact on gameplay**: a "Prioritize gameplay" mode and GPU-side scaling keep the recorder out of the game's way.
+- 🚀 **Hardware encoding**: AV1, then H.265, then H.264 on your graphics card, with automatic fallback to software H.264.
+- 🖥️ **Window or full screen**: Windows Graphics Capture or DXGI, with an option to hide the yellow capture border.
+- 🔊 **Audio**: game-only or whole-device audio, AAC at 96 or 128 kbps.
+- ⌨️ **Global shortcuts** you can customize, plus a tray icon so it keeps working while hidden.
+- 🔄 **Updates itself**: checks GitHub on launch and offers new releases.
 
-### Quick start
+## Showcase
+
+<p align="center">
+  <img src="docs/screenshot-main.png" alt="FrameQuiver main window" width="600">
+</p>
+
+<p align="center"><em>Main window: capture source, video/audio settings, and Instant Replay controls.</em></p>
+
+<p align="center">
+  <img src="docs/screenshot-about.png" alt="FrameQuiver About dialog" width="320">
+</p>
+
+<p align="center"><em>About dialog, with version info and a direct line to the developer.</em></p>
+
+## Quick Start
 
 1. Unzip and run `FrameQuiver.exe`. Your settings are kept between versions.
 2. Choose **App window** or **Full screen**, then resolution, FPS and encoder.
-3. Shortcuts: **Alt+F9** start/stop recording, **Alt+Shift+F10** turn Instant Replay on/off, **Alt+F10** save the last minutes. You can change them in the app.
-4. The **X** button hides the app next to the clock and Replay keeps working. To quit completely, right-click the tray icon and choose **Exit FrameQuiver**.
-5. Recordings are saved in `Videos\FrameQuiver`.
+3. Shortcuts: **Alt+F9** start/stop recording, **Alt+Shift+F10** toggle Instant Replay, **Alt+F10** save the last minutes.
+4. **X** hides the app next to the clock; Replay keeps running. Right-click the tray icon → **Exit FrameQuiver** to quit fully.
+5. Recordings land in `Videos\FrameQuiver`.
 
-### Requirements
+## Requirements
 
 - Windows 10 22H2 or Windows 11, 64-bit.
-- A graphics card with hardware video encoding is recommended. Tested on NVIDIA (RTX 3060). AMD and Intel use the encoders their drivers provide but have not been tested yet. Without hardware encoding it uses the CPU, so start with 720p/30.
+- A graphics card with hardware video encoding is recommended. Tested on NVIDIA (RTX 3060). AMD and Intel use the encoder their driver provides but are untested so far. Without hardware encoding, FrameQuiver falls back to software H.264 — start with 720p/30 on weaker machines.
 
-### Updates
+## FAQ
 
-FrameQuiver checks this page when it starts and offers to update itself when a newer release is published. To check manually, right-click the title bar and choose **Check for updates**.
+**Does it support my graphics card?**
+It uses whatever encoder your driver exposes through Media Foundation (AV1 → H.265 → H.264, then software H.264). Verified on NVIDIA; AMD and Intel should work the same way but haven't been tested yet.
 
-### Copyright and license
+**Does FrameQuiver update itself?**
+Yes — it checks this repository's releases on launch and offers to update. You can also check manually: right-click the title bar → **Check for updates**.
+
+**Is the source code available?**
+No. FrameQuiver is proprietary, distributed in binary form only. See [LICENSE.md](LICENSE.md).
+
+## Copyright and license
 
 Copyright © 2026 Muhammad Mansy. All rights reserved. FrameQuiver is proprietary, binary-only software: free to download and use, but you may not decompile, reverse engineer, modify, redistribute, or resell it. See [LICENSE.md](LICENSE.md).
 
@@ -47,45 +86,49 @@ Copyright © 2026 Muhammad Mansy. All rights reserved. FrameQuiver is proprietar
 
 ## العربية
 
-**مسجّل ألعاب خفيف لويندوز.** سجّل لعبتك ومتفوّتش أي لحظة حلوة: خاصية Instant Replay بتحتفظ بآخر دقايق في الخلفية، وبضغطة اختصار واحدة تتحفظ فيديو. البرنامج مصمم إنه ما يتقلش على اللعبة، وبيرمّز الفيديو بكارت الشاشة.
+## التحميل
 
-### التحميل
+نزل اخر ملف `FrameQuiver-x.y.z-x64.zip` من **[صفحة Releases](../../releases/latest)**، فكه في اي مكان وشغل `FrameQuiver.exe`. مفيش تثبيت ومفيش صلاحيات مدير.
 
-نزّل آخر ملف `FrameQuiver-x.y.z-x64.zip` من **[صفحة Releases](../../releases/latest)**، فُكّه في أي مكان وشغّل `FrameQuiver.exe`. مفيش تثبيت.
+- ويندوز ممكن يظهر تحذير SmartScreen اول مرة لان الملف مش موقع: **More info → Run anyway**.
+- اتاكد من الملف اللي نزلته بمقارنة SHA-256 المكتوب في صفحة الريليز:
+  `(Get-FileHash .\FrameQuiver-x.y.z-x64.zip).Hash`
 
-### بيعمل إيه
+## المميزات
 
-- **تسجيل مستمر**: بداية ووقف بالاختصار، والفيديو بيتحفظ MP4.
-- **Instant Replay**: بيحتفظ بآخر 1 لـ120 دقيقة (الافتراضي دقيقتين) وتحفظها وقت ما تحب.
-- **تصوير نافذة برنامج أو الشاشة كلها** (WGC أو DXGI)، مع خيار تشيل الإطار الأصفر.
-- **الصوت**: صوت اللعبة بس، أو صوت الجهاز كله، أو من غير صوت. AAC بمعدل 96 أو 128 kbps.
-- **الفيديو**: 720p أو 1080p بـ30 أو 60 فريم. إعدادات جودة جاهزة (Compact وBalanced وHigh detail وVery high detail) أو معدل بت بتحدده بإيدك.
-- **ترميز بالكارت**: بيجرّب AV1 ثم H.265 ثم H.264 على كارت الشاشة، ولو مش متاح بيرجع لـ H.264 بالمعالج.
-- **تأثير خفيف على اللعبة**: وضع "Prioritize gameplay" بيقلل حمل المسجّل.
-- **اختصارات عامة تقدر تغيّرها** وأيقونة جنب الساعة، فالبرنامج يفضل شغّال وهو مخفي.
-- **بيحدّث نفسه**: بيعرض عليك الإصدارات الجديدة لما تفتحه.
+- 🪶 **خفيف**: حوالي 25 ميجا رام وهو شغال في الخلفية.
+- 🎬 **Instant Replay**: بيحتفظ باخر 1 لـ120 دقيقة في حافظة دائرية، وتحفظها بضغطة اختصار.
+- 🎮 **تاثير خفيف على اللعبة**: وضع "Prioritize gameplay" وتحجيم بالكارت بيخليه ما يتقلش على اللعب.
+- 🚀 **ترميز بالكارت**: AV1 ثم H.265 ثم H.264، وبيرجع تلقائي لـ H.264 بالمعالج لو محتاج.
+- 🖥️ **نافذة او شاشة كاملة**: WGC او DXGI، مع خيار اخفاء الاطار الاصفر.
+- 🔊 **الصوت**: صوت اللعبة بس او صوت الجهاز كله، AAC بمعدل 96 او 128 kbps.
+- ⌨️ **اختصارات عامة تقدر تغيرها**، وايقونة جنب الساعة عشان يفضل شغال وهو مخفي.
+- 🔄 **بيحدث نفسه**: بيشيك على GitHub لما يفتح ويعرض عليك الاصدارات الجديدة.
 
-### البداية السريعة
+## البداية السريعة
 
-1. فُكّ الـ ZIP وشغّل `FrameQuiver.exe`. إعداداتك بتفضل محفوظة بين الإصدارات.
-2. اختار **App window** أو **Full screen**، وبعدين الدقة والفريمات والمرمّز.
-3. الاختصارات: **Alt+F9** بداية/وقف التسجيل، **Alt+Shift+F10** تشغيل/إيقاف Instant Replay، **Alt+F10** حفظ آخر دقايق. تقدر تغيّرهم من البرنامج.
-4. زر **X** بيخفي البرنامج جنب الساعة والـ Replay بيفضل شغّال. عشان تقفله خالص: كليك يمين على الأيقونة واختار **Exit FrameQuiver**.
+1. فك الـ ZIP وشغل `FrameQuiver.exe`. اعداداتك بتفضل محفوظة بين الاصدارات.
+2. اختار **App window** او **Full screen**، وبعدين الدقة والفريمات والمرمز.
+3. الاختصارات: **Alt+F9** بداية/وقف التسجيل، **Alt+Shift+F10** تشغيل/ايقاف Instant Replay، **Alt+F10** حفظ اخر دقايق.
+4. **X** بيخفي البرنامج جنب الساعة والـ Replay بيفضل شغال. كليك يمين على الايقونة واختار **Exit FrameQuiver** عشان تقفله خالص.
 5. التسجيلات بتتحفظ في `Videos\FrameQuiver`.
 
-### المتطلبات
+## المتطلبات
 
-- ويندوز 10 22H2 أو ويندوز 11، 64 بت.
-- يُفضَّل كارت شاشة بيدعم الترميز بالعتاد. متجرّب على NVIDIA (RTX 3060). كروت AMD وIntel بتستخدم المرمّزات اللي تعريفها بيوفرها بس لسه ماتجرّبتش. من غير ترميز بالكارت البرنامج بيشتغل على المعالج، فابدأ بـ720p/30.
+- ويندوز 10 22H2 او ويندوز 11، 64 بت.
+- يفضل كارت شاشة بيدعم الترميز بالعتاد. متجرب على NVIDIA (RTX 3060). كروت AMD وIntel بتستخدم المرمز اللي تعريفها بيوفره بس لسه ماتجربتش. من غير ترميز بالكارت البرنامج بيرجع لـ H.264 بالمعالج، فابدا بـ720p/30 على جهاز اضعف.
 
-### التحديثات
+## اسئلة شائعة
 
-البرنامج بيشيّك على الصفحة دي لما يفتح، ويعرض عليك التحديث لما ينزل إصدار أحدث. ولو عايز تشيّك بإيدك: كليك يمين على شريط العنوان واختار **Check for updates**.
+**بيدعم كارت الشاشة بتاعي؟**
+بيستخدم اي مرمز تعريف كارتك بيوفره عن طريق Media Foundation (AV1 ثم H.265 ثم H.264، وبعدين H.264 بالمعالج). متاكد منه على NVIDIA؛ AMD وIntel المفروض يشتغلوا نفس الطريقة بس لسه ماتجربوش.
 
-### حقوق النشر والترخيص
+**البرنامج بيحدث نفسه؟**
+ايوه، بيشيك على ريليزات الريبو لما يفتح ويعرض عليك التحديث. تقدر كمان تشيك بايدك: كليك يمين على شريط العنوان واختار **Check for updates**.
 
-جميع الحقوق محفوظة © 2026 Muhammad Mansy. برنامج FrameQuiver مملوك ويُوزَّع بصيغته التنفيذية فقط: مجاني للتحميل والاستخدام، لكن لا يجوز فك تجميعه أو عمل هندسة عكسية له أو تعديله أو إعادة توزيعه أو بيعه. التفاصيل في [LICENSE.md](LICENSE.md).
+**السورس متاح؟**
+لا. FrameQuiver برنامج مملوك وبيتوزع بصيغته التنفيذية بس. التفاصيل في [LICENSE.md](LICENSE.md).
 
----
+## حقوق النشر والترخيص
 
-© 2026 Muhammad Mansy. All rights reserved. Binary distribution only.
+جميع الحقوق محفوظة © 2026 Muhammad Mansy. برنامج FrameQuiver مملوك ويوزع بصيغته التنفيذية فقط: مجاني للتحميل والاستخدام، لكن لا يجوز فك تجميعه او عمل هندسة عكسية له او تعديله او اعادة توزيعه او بيعه. التفاصيل في [LICENSE.md](LICENSE.md).

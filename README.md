@@ -39,6 +39,10 @@ Get the latest `FrameQuiver-x.y.z-x64.zip` from the **[Releases page](../../rele
 
 FrameQuiver checks this page when it starts and offers to update itself when a newer release is published. To check manually, right-click the title bar and choose **Check for updates**.
 
+### Copyright and license
+
+Copyright © 2026 Muhammad Mansy. All rights reserved. FrameQuiver is proprietary, binary-only software: free to download and use, but you may not decompile, reverse engineer, modify, redistribute, or resell it. See [LICENSE.md](LICENSE.md).
+
 ---
 
 ## العربية
@@ -77,6 +81,10 @@ FrameQuiver checks this page when it starts and offers to update itself when a n
 ### التحديثات
 
 البرنامج بيشيّك على الصفحة دي لما يفتح، ويعرض عليك التحديث لما ينزل إصدار أحدث. ولو عايز تشيّك بإيدك: كليك يمين على شريط العنوان واختار **Check for updates**.
+
+### حقوق النشر والترخيص
+
+جميع الحقوق محفوظة © 2026 Muhammad Mansy. برنامج FrameQuiver مملوك ويُوزَّع بصيغته التنفيذية فقط: مجاني للتحميل والاستخدام، لكن لا يجوز فك تجميعه أو عمل هندسة عكسية له أو تعديله أو إعادة توزيعه أو بيعه. التفاصيل في [LICENSE.md](LICENSE.md).
 
 ---
 

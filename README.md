@@ -6,6 +6,14 @@ Lightweight game recorder for **Windows 10 22H2 / Windows 11 (x64)**: continuous
 
 Get the latest `FrameQuiver-x.y.z-x64.zip` from the **[Releases page](../../releases/latest)**, unzip it anywhere, and run `FrameQuiver.exe`.
 
+## Quick start
+
+1. Unzip and run `FrameQuiver.exe`. Your saved settings are kept between versions.
+2. Pick **App window** or **Full screen** as the capture source, then choose resolution, FPS and encoder.
+3. Shortcuts: **Alt+F9** start/stop recording, **Alt+Shift+F10** turn Instant Replay on/off, **Alt+F10** save the last minutes. They can be changed in the app.
+4. The **X** button hides the app next to the clock and Replay keeps working. To quit completely, right-click the tray icon → **Exit FrameQuiver**.
+5. Recordings are saved in `Videos\FrameQuiver`.
+
 ## Updates
 
 FrameQuiver checks this page when it starts and offers to update itself when a newer release is published. You can also check manually: right-click the title bar → **Check for updates**.
